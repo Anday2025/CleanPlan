@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="no">
+<head>
+    <meta name="referrer" content="no-referrer">
+    <script src="js/auth-return.js"></script>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CleanPlan – kundeområde</title>
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body class="landing-body">
+<header class="landing-header onboarding-header"><a class="landing-brand" href="index.html"><span class="landing-brand-icon">🧹</span><span>CleanPlan</span></a><div class="landing-header-actions"><button id="onboardingLogout" class="landing-header-login-button">Logg ut</button></div></header>
+<main class="onboarding-main">
+<section class="landing-login-card landing-login-modal-panel">
+    <h1>Ditt kundeområde</h1>
+    <p id="ownProfileName"></p>
+    <p id="onboardingMessage" class="message" role="status" aria-live="polite"></p>
+    <div id="onboardingChoices" hidden>
+        <button id="chooseCustomer" class="landing-login-button">Opprett eget kundeområde</button>
+        <button id="chooseInvitation" class="landing-forgot-button">Jeg har en invitasjon</button>
+    </div>
+    <form id="createAreaForm" hidden>
+        <h2>Ny kunde</h2>
+        <div class="landing-form-group"><label for="areaName">Navn på kundeområdet</label><div class="landing-input-wrapper"><input id="areaName" maxlength="120" required></div></div>
+        <button id="createAreaButton" class="landing-login-button">OPPRETT KUNDEOMRÅDE</button>
+    </form>
+    <form id="acceptInvitationForm" hidden>
+        <h2>Invitert bruker</h2>
+        <div class="landing-form-group"><label for="invitationId">Invitasjons-ID</label><div class="landing-input-wrapper"><input id="invitationId" autocomplete="off" required></div></div>
+        <p>Aksept gir bare tilgangen som er avtalt for invitasjonen. Den oppretter ikke et eget kundeområde.</p>
+        <button id="acceptInvitationButton" class="landing-login-button">AKSEPTER INVITASJON</button>
+    </form>
+    <section id="areaAccess" hidden><h2>Din tilgang</h2><ul id="areaMemberships"></ul><p>Eldre administrasjonssider er sperret i denne testflyten inntil inngangskontrollene og dataforespørslene er avgrenset til kundeområdet.</p></section>
+    <button id="refreshAccess" class="landing-forgot-button" hidden>Kontroller tilgang på nytt</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/profile-onboarding.js"></script><script src="js/onboarding.js"></script>
+</body>
+</html>

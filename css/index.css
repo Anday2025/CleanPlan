@@ -2126,3 +2126,53 @@ body.login-modal-open {
 
 
 
+
+/* Explicit hidden states for the new signup mode; no layout changes otherwise. */
+.landing-login-card #signupPanel[hidden],
+.landing-login-card #openSignup[hidden],
+.landing-login-card #loginForm[hidden],
+.landing-login-card #forgotPasswordButton[hidden],
+.landing-login-card .login-divider[hidden] { display: none !important; }
+
+/* Login refresh: scoped to this landing-page dialog only. */
+#loginModal { display: grid; place-items: center; padding: 24px; overflow-y: auto; }
+#loginModal .landing-login-card {
+    width: min(460px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto;
+    box-sizing: border-box; margin: 0; padding: 40px; border: 1px solid #e6edf0;
+    border-radius: 26px; background: #fff; color: #173b63;
+    box-shadow: 0 24px 80px rgba(13, 31, 50, .24); text-align: left;
+}
+#loginModal .login-brand { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 25px; font-weight: 800; margin: 0 0 24px; }
+#loginModal h2 { margin: 0 0 8px; text-align: center; font-size: clamp(22px, 5vw, 28px); line-height: 1.25; color: #173b63; }
+#loginModal .login-welcome { text-align: center; color: #627385; margin: 0 0 28px; font-size: 16px; }
+#loginModal .landing-login-modal-close { top: 12px; right: 12px; width: 44px; height: 44px; color: #526578; border-radius: 50%; }
+#loginModal .landing-form-group { margin-bottom: 18px; }
+#loginModal label { display: block; color: #314a61; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+#loginModal .landing-input-wrapper input { box-sizing: border-box; min-height: 54px; padding: 14px 16px; border: 1px solid #ccd8e2; border-radius: 12px; background: #f8fafc; color: #18344d; font-size: 16px; }
+#loginModal .login-password-wrapper input { padding-right: 54px; }
+#loginModal .login-password-toggle { position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #536e83; cursor: pointer; }
+#loginModal .landing-login-button { min-height: 54px; margin: 4px 0 0; border: 0; border-radius: 12px; background: #268354; color: white; font-size: 16px; font-weight: 700; letter-spacing: normal; cursor: pointer; }
+#loginModal .landing-login-button:hover:not(:disabled) { background: #1d6b43; }
+#loginModal .landing-login-button:disabled { background: #697d71; cursor: not-allowed; }
+#loginModal .landing-forgot-button { display: block; width: 100%; min-height: 44px; margin: 12px 0 0; padding: 10px; border: 0; background: transparent; color: #245d91; font-size: 14px; text-align: center; }
+#loginModal .login-divider { display: flex; gap: 14px; align-items: center; margin: 16px 0; color: #738396; }
+#loginModal .login-divider > span:not(.login-divider-text) { height: 1px; flex: 1; background: #e2e9ef; }
+#loginModal .login-create-account { width: 100%; min-height: 52px; border: 1.5px solid #29699f; border-radius: 12px; background: white; color: #245d91; font-size: 16px; font-weight: 700; cursor: pointer; }
+#loginModal .login-create-account:hover { background: #f0f6fb; }
+#loginModal :is(input,button):focus-visible { outline: 3px solid #4294d2; outline-offset: 3px; }
+#loginModal .signup-notice { padding: 14px; margin: 0 0 20px; border-radius: 12px; background: #edf5fb; color: #244d70; font-size: 14px; line-height: 1.5; }
+#loginModal .login-field-hint { margin: -8px 0 18px; color: #627385; font-size: 13px; }
+#loginModal [hidden] { display: none !important; }
+#loginModal .message:empty { display: none; }
+@media (max-width: 520px) {
+    #loginModal { padding: 12px; }
+    #loginModal .landing-login-card { padding: 32px 22px 24px; max-height: calc(100dvh - 24px); border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { #loginModal .landing-login-modal-card { animation: none; } }
+
+/* Compact login layout; registration fields keep their existing labels. */
+#loginModal .login-brand { margin-bottom: 18px; }
+#loginModal .login-welcome { margin-bottom: 22px; }
+#loginModal #loginForm .landing-form-group { margin-bottom: 14px; }
+#loginModal #loginForm .landing-input-wrapper input { margin: 0; }
+#loginModal #forgotPasswordButton { margin: 8px 0 12px; }

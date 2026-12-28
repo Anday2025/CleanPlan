@@ -49,6 +49,24 @@ document.addEventListener(
             // ====================================================
 
             no: {
+                loggingIn: "Logger inn...",
+                loginTitle: "Logg inn på CleanPlan",
+                loginWelcome: "Velkommen tilbake",
+                showPassword: "Vis passord",
+                hidePassword: "Skjul passord",
+                forgotPasswordQuestion: "Glemt passordet?",
+                confirmPassword: "Bekreft passord",
+                signupPasswordHint: "Bruk minst 12 tegn.",
+                signupUnavailable: "Registrering er ikke tilgjengelig ennå. Du kan fortsatt logge inn med en eksisterende konto.",
+                passwordMismatch: "Passordene må være like.",
+                signupInvalid: "Fyll inn navn, gyldig e-post og passord på minst 12 tegn.",
+                signupSuccess: "Bekreft e-postadressen din gjennom meldingen du mottar. Logg deretter inn for å fortsette.",
+                signupUncertain: "Registreringen kunne ikke bekreftes. Kontroller innboksen før et nytt forsøk; ingen ny melding sendes automatisk.",
+
+                signupTitle: "Opprett ny konto",
+                signupName: "Fullt navn",
+                signupSubmit: "Opprett konto",
+                signupBack: "Tilbake til innlogging",
 
 
                 // =================================================
@@ -1459,6 +1477,24 @@ document.addEventListener(
             // ====================================================
 
             en: {
+                loggingIn: "Logging in...",
+                loginTitle: "Log in to CleanPlan",
+                loginWelcome: "Welcome back",
+                showPassword: "Show password",
+                hidePassword: "Hide password",
+                forgotPasswordQuestion: "Forgot your password?",
+                confirmPassword: "Confirm password",
+                signupPasswordHint: "Use at least 12 characters.",
+                signupUnavailable: "Registration is not available yet. You can still log in with an existing account.",
+                passwordMismatch: "Passwords must match.",
+                signupInvalid: "Enter your name, a valid email and a password of at least 12 characters.",
+                signupSuccess: "Confirm your email address using the message you receive, then log in to continue.",
+                signupUncertain: "Registration could not be confirmed. Check your inbox before trying again; no new message is sent automatically.",
+
+                signupTitle: "Create new account",
+                signupName: "Full name",
+                signupSubmit: "Create account",
+                signupBack: "Back to login",
 
 
                 // =================================================

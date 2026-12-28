@@ -148,6 +148,8 @@ function closeLoginModal() {
 
     loginModal.hidden =
         true;
+    setLoginPasswordVisible(false);
+    window.cleanPlanOnboarding?.closeSignup?.();
 
 
     document.body.classList.remove(
@@ -425,7 +427,7 @@ if (loginForm) {
 
 
                 loginButton.textContent =
-                    "Logger inn...";
+                    (window.CleanPlanI18n?.t("loggingIn") || "Logger inn...");
 
             }
 
@@ -467,7 +469,7 @@ if (loginForm) {
 
 
                     loginButton.textContent =
-                        "LOGG INN";
+                        (window.CleanPlanI18n?.t("login") || "Logg inn");
 
                 }
 
@@ -495,7 +497,7 @@ if (loginForm) {
 
 
                     loginButton.textContent =
-                        "LOGG INN";
+                        (window.CleanPlanI18n?.t("login") || "Logg inn");
 
                 }
 
@@ -511,7 +513,7 @@ if (loginForm) {
             // Permit a deliberate retry if profile/bootstrap failed before navigation.
             if (loginButton) {
                 loginButton.disabled = false;
-                loginButton.textContent = "LOGG INN";
+                loginButton.textContent = (window.CleanPlanI18n?.t("login") || "Logg inn");
             }
 
         }
@@ -673,3 +675,26 @@ if (window.cleanPlanOnboarding?.enabled()) {
 } else {
     checkExistingSession();
 }
+
+// Password visibility is presentation only; reset whenever the dialog closes.
+function setLoginPasswordVisible(visible) {
+    const toggle = document.getElementById('toggleLoginPassword');
+    if (!passwordInput || !toggle) return;
+    passwordInput.type = visible ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', String(visible));
+    const key = visible ? 'hidePassword' : 'showPassword';
+    toggle.setAttribute('data-i18n-aria-label', key);
+    toggle.setAttribute('aria-label', window.CleanPlanI18n?.t(key) || (visible ? 'Skjul passord' : 'Vis passord'));
+}
+document.getElementById('toggleLoginPassword')?.addEventListener('click', () => {
+    setLoginPasswordVisible(passwordInput.type === 'password');
+});
+// Keep keyboard focus inside the visible modal.
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !loginModal || loginModal.hidden) return;
+    const items = [...loginModal.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]')].filter(el => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});

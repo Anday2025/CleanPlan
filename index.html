@@ -4,6 +4,8 @@
 
 
 <head>
+    <meta name="referrer" content="no-referrer">
+    <script src="js/auth-return.js"></script>
 
     <meta charset="UTF-8">
 
@@ -411,147 +413,37 @@
              TITLE
              ==================================================== -->
 
-        <h2
-                id="loginModalTitle"
-                data-i18n="login"
-        >
-            Logg inn
-        </h2>
-
-
-        <!-- ====================================================
-             LOGIN FORM
-             ==================================================== -->
-
+        <div class="login-brand" aria-label="CleanPlan"><span aria-hidden="true">🧹</span> CleanPlan</div>
+        <h2 id="loginModalTitle" data-i18n="loginTitle">Logg inn på CleanPlan</h2>
+        <p id="loginWelcome" class="login-welcome" data-i18n="loginWelcome">Velkommen tilbake</p>
         <form id="loginForm">
-
-
-            <!-- =================================================
-                 EMAIL
-                 ================================================= -->
-
             <div class="landing-form-group">
-
-                <label
-                        for="email"
-                        data-i18n="email"
-                >
-                    E-post
-                </label>
-
-
-                <div class="landing-input-wrapper">
-
-                    <span class="landing-input-icon">
-                        ✉
-                    </span>
-
-
-                    <input
-                            type="email"
-                            id="email"
-                            placeholder="din@epost.no"
-                            data-i18n-placeholder="emailPlaceholder"
-                            autocomplete="email"
-                            required
-                    >
-
-                </div>
-
+                <div class="landing-input-wrapper"><input type="email" id="email" placeholder="E-post" data-i18n-placeholder="email" aria-label="E-post" data-i18n-aria-label="email" autocomplete="email" required></div>
             </div>
-
-
-            <!-- =================================================
-                 PASSWORD
-                 ================================================= -->
-
             <div class="landing-form-group">
-
-                <label
-                        for="password"
-                        data-i18n="password"
-                >
-                    Passord
-                </label>
-
-
-                <div class="landing-input-wrapper">
-
-                    <span class="landing-input-icon">
-                        🔒
-                    </span>
-
-
-                    <input
-                            type="password"
-                            id="password"
-                            placeholder="Ditt passord"
-                            data-i18n-placeholder="passwordPlaceholder"
-                            autocomplete="current-password"
-                            required
-                    >
-
+                <div class="landing-input-wrapper login-password-wrapper">
+                    <input type="password" id="password" placeholder="Passord" data-i18n-placeholder="password" aria-label="Passord" data-i18n-aria-label="password" autocomplete="current-password" required>
+                    <button type="button" id="toggleLoginPassword" class="login-password-toggle" aria-controls="password" aria-pressed="false" aria-label="Vis passord" data-i18n-aria-label="showPassword">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
                 </div>
-
             </div>
-
-
-            <!-- =================================================
-     LOGIN BUTTON
-     ================================================= -->
-
-            <button
-                    type="submit"
-                    class="landing-login-button"
-                    id="loginButton"
-                    data-i18n="loginUppercase"
-            >
-                LOGG INN
-            </button>
-
-
+            <button type="submit" class="landing-login-button" id="loginButton" data-i18n="login">Logg inn</button>
         </form>
-
-
-        <!-- =================================================
-             DIVIDER
-             ================================================= -->
-
-        <div class="login-divider">
-
-            <span></span>
-
-
-            <span
-                    class="login-divider-text"
-                    data-i18n="or"
-            >
-                eller
-            </span>
-
-
-            <span></span>
-
-        </div>
-
-
-        <!-- =================================================
-             FORGOT PASSWORD
-             ================================================= -->
-
-        <button
-                type="button"
-                class="landing-forgot-button"
-                id="forgotPasswordButton"
-                data-i18n="forgotPassword"
-        >
-            Glemt passord?
-        </button>
-
-
-        <!-- =================================================
-             MESSAGE
-             ================================================= -->
+        <button type="button" class="landing-forgot-button" id="forgotPasswordButton" data-i18n="forgotPasswordQuestion">Glemt passordet?</button>
+        <section id="signupPanel" hidden>
+            <p id="signupUnavailable" class="signup-notice" role="status" data-i18n="signupUnavailable">Registrering er ikke tilgjengelig ennå. Du kan fortsatt logge inn med en eksisterende konto.</p>
+            <form id="signupForm" aria-describedby="signupUnavailable">
+                <div class="landing-form-group"><label for="signupName" data-i18n="signupName">Fullt navn</label><div class="landing-input-wrapper"><input id="signupName" autocomplete="name" maxlength="120" required></div></div>
+                <div class="landing-form-group"><label for="signupEmail" data-i18n="email">E-post</label><div class="landing-input-wrapper"><input id="signupEmail" type="email" autocomplete="email" required></div></div>
+                <div class="landing-form-group"><label for="signupPassword" data-i18n="password">Passord</label><div class="landing-input-wrapper"><input id="signupPassword" type="password" autocomplete="new-password" minlength="12" aria-describedby="signupPasswordHint" required></div></div>
+                <p id="signupPasswordHint" class="login-field-hint" data-i18n="signupPasswordHint">Bruk minst 12 tegn.</p>
+                <div class="landing-form-group"><label for="signupConfirmPassword" data-i18n="confirmPassword">Bekreft passord</label><div class="landing-input-wrapper"><input id="signupConfirmPassword" type="password" autocomplete="new-password" minlength="12" required></div></div>
+                <button type="submit" class="landing-login-button" id="signupSubmit" data-i18n="signupSubmit" disabled>Opprett konto</button>
+            </form>
+            <button type="button" id="cancelSignup" class="landing-forgot-button" data-i18n="signupBack">Tilbake til innlogging</button>
+        </section>
+        <button type="button" id="openSignup" class="login-create-account" data-i18n="signupTitle">Opprett ny konto</button>
 
         <p
                 id="loginMessage"
@@ -570,6 +462,7 @@
 <!-- ============================================================
      SUPABASE
      ============================================================ -->
+
 
 <script
         src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -595,6 +488,7 @@
      AUTH
      ============================================================ -->
 
+<script src="js/profile-onboarding.js"></script>
 <script src="js/auth.js?v=3"></script>
 
 

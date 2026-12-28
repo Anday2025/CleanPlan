@@ -1,0 +1,10 @@
+/* Scoped to the new page. Existing landing/login/users styling stays intact. */
+.onboarding-main { max-width: 620px; margin: 32px auto; padding: 16px; }
+.onboarding-main .landing-login-card { width: auto; max-width: none; }
+.onboarding-main form { margin-top: 24px; }
+.onboarding-main .landing-input-wrapper input { width: 100%; box-sizing: border-box; }
+.onboarding-main [hidden] { display: none !important; }
+.onboarding-main #areaMemberships { padding-left: 20px; }
+.onboarding-header .landing-brand { text-decoration: none; white-space: nowrap; }
+.onboarding-header #onboardingLogout { width: auto; }
+@media (max-width: 480px) { .onboarding-main { margin-top: 16px; } .onboarding-main .landing-login-card { padding: 24px 18px; } }

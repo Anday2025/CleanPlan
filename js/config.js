@@ -15,3 +15,5 @@ const supabaseClient =
         SUPABASE_URL,
         SUPABASE_PUBLISHABLE_KEY
     );
+// Self-registration stays disabled in the ordinary production configuration.
+window.cleanPlanConfig = Object.freeze({project: "gcwtcuedbglbafjazelx", registrationEnabled: false});
